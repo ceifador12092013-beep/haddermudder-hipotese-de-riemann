@@ -1,0 +1,8 @@
+steps:
+  - label: "🎬 Renderizar Hipótese de Riemann (Manim)"
+    command: |
+      docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/manim -w /manim manimcommunity/manim:stable bash ./render.sh
+      ls -lh hipotese-de-riemann-final.mp4
+    artifact_paths:
+      - "hipotese-de-riemann-final.mp4"
+    timeout_in_minutes: 30
