@@ -9,8 +9,8 @@ steps:
       set -e
       ls -la
       cid=$(docker create -w /manim manimcommunity/manim:stable bash ./render.sh)
-      docker cp ./. "$cid":/manim/
-      docker start -a "$cid"
-      docker cp "$cid":/manim/hipotese-de-riemann-final.mp4 ./hipotese-de-riemann-final.mp4
-      docker rm "$cid"
+      docker cp ./. "$$cid":/manim/
+      docker start -a "$$cid"
+      docker cp "$$cid":/manim/hipotese-de-riemann-final.mp4 ./hipotese-de-riemann-final.mp4
+      docker rm "$$cid"
       ls -lh hipotese-de-riemann-final.mp4
