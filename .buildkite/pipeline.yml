@@ -6,5 +6,11 @@ steps:
       - "hipotese-de-riemann-final.mp4"
     timeout_in_minutes: 30
     command: |
-      docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/manim -w /manim manimcommunity/manim:stable bash ./render.sh
+      set -e
+      ls -la
+      cid=$(docker create -w /manim manimcommunity/manim:stable bash ./render.sh)
+      docker cp ./. "$cid":/manim/
+      docker start -a "$cid"
+      docker cp "$cid":/manim/hipotese-de-riemann-final.mp4 ./hipotese-de-riemann-final.mp4
+      docker rm "$cid"
       ls -lh hipotese-de-riemann-final.mp4
